@@ -42,7 +42,7 @@ pip install flask openpyxl selenium webdriver-manager
 python app.py              # http://127.0.0.1:5000
 ```
 
-The demo login account is defined in `model/models.py`.
+The demo login account is defined in `model/models.py`. Set `FLASK_SECRET_KEY` to keep sessions across restarts (a random key is used when it is unset).
 
 With the app running, start the scraper in another terminal (Google Chrome is required):
 

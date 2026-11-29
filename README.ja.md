@@ -42,7 +42,7 @@ pip install flask openpyxl selenium webdriver-manager
 python app.py              # http://127.0.0.1:5000
 ```
 
-デモ用のログインアカウントは `model/models.py` にあります。
+デモ用のログインアカウントは `model/models.py` にあります。再起動してもセッションを保ちたい時は、`FLASK_SECRET_KEY` を設定してください(未設定ならランダムなキーを使います)。
 
 アプリを起動したまま、別のターミナルでスクレイピングを実行します(Google Chrome が必要です)。
 
