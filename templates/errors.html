@@ -8,7 +8,7 @@
     <h1>エラー一覧</h1>
     <p class="sub">
       {%- if not checked %}まだ巡回していません
-      {%- else %}最終巡回 {{ last_checked }}　巡回した {{ checked }}件のうち {{ problem_total }}件に問題があります{% endif -%}
+      {%- else %}最終巡回 {{ last_checked }}　{{ '巡回した %d件のうち %d件に問題があります'|format(checked, problem_total) if problem_total else '巡回した %d件すべて、問題はありません'|format(checked) }}{% endif -%}
     </p>
   </div>
   <div class="buttons">{{ m.crawl_button(class='primary') }}</div>
