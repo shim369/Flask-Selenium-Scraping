@@ -13,7 +13,7 @@ README に載せる画像の撮影と、公開中のアプリが動いている�
 
 | | 技術 |
 |---|---|
-| Web アプリ | Python / Flask(Blueprint・セッション・Jinja2 テンプレート)/ SCSS / Bootstrap |
+| Web アプリ | Python / Flask(Blueprint・セッション・Jinja2 テンプレート)/ SCSS |
 | 巡回 | Selenium(ヘッドレス Chrome) |
 | データ | SQLite |
 | テスト | pytest(手元に立てたサイトを本物の Chrome で巡回) |
