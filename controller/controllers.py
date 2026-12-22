@@ -79,6 +79,51 @@ def sites():
     )
 
 
+ISSUE_LABELS = {"open": "表示できない", "console": "エラーログ", "links": "リンク切れ"}
+
+
+def issues_of(site):
+    """サイトの直近の結果にある問題の種類を返す。"""
+    r = site["result"]
+    if not r:
+        return set()
+    found = set()
+    if r["error"] or r["status"] >= 400:
+        found.add("open")
+    if r["console_errors"]:
+        found.add("console")
+    if r["broken_links"]:
+        found.add("links")
+    return found
+
+
+@main.route("/errors")
+@login_required
+def errors():
+    status = job.status()
+    all_sites = store().all()
+    # 表示できないサイトを先に、同じ状態の中では登録順に並べる
+    entries = sorted(
+        ((s, kinds) for s in all_sites if (kinds := issues_of(s))),
+        key=lambda e: state_of(e[0]) != "error")
+    selected = request.args.get("kind")
+    if selected not in ISSUE_LABELS:
+        selected = None
+    return render_template(
+        "errors.html",
+        entries=[(s, k) for s, k in entries if selected in (None, *k)],
+        problem_total=len(entries),
+        counts={key: sum(key in k for _, k in entries) for key in ISSUE_LABELS},
+        issue_labels=ISSUE_LABELS,
+        labels=STATE_LABELS,
+        selected=selected,
+        total=len(all_sites),
+        checked=sum(bool(s["result"]) for s in all_sites),
+        last_checked=max((s["result"]["checked_at"] for s in all_sites if s["result"]), default=""),
+        status=status,
+    )
+
+
 @main.route("/sites", methods=["POST"])
 @login_required
 def add_site():
@@ -119,7 +164,9 @@ def crawl():
     targets = [s for s in store().all() if site_id is None or s["id"] == site_id]
     if not job.start(targets, store(), current_app.config["SHOTS_DIR"]):
         flash("巡回を始められませんでした。サイトが未登録か、すでに巡回中です。")
-    return redirect(url_for("main.sites"))
+    # エラー一覧から巡回したときは、エラー一覧に戻る
+    back = "main.errors" if request.form.get("back") == "main.errors" else "main.sites"
+    return redirect(url_for(back))
 
 
 @main.route("/status")

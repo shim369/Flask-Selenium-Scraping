@@ -6,6 +6,8 @@ Flask × Selenium Scraping
 
 ![Site list](docs/screenshot.png)
 
+![Error list](docs/errors.png)
+
 ![Login](docs/login.png)
 
 The sites in the pictures are my own published apps.
@@ -30,6 +32,9 @@ I built it to take README screenshots and check that my published apps still wor
 
 Each site is marked as OK, warning (has logged errors or broken links) or failed to open. The UI is in Japanese.
 
+The **error list** page gathers every problem from the last crawl, grouped by site: pages that failed to open, error logs and broken links. It can be filtered by kind, and each site can be crawled again from there.
+A link that fails to connect is checked once more on its own with a longer timeout, so a slow server is not counted as a broken link.
+
 ## Why Selenium
 
 Fetching the HTML of a page rendered with JavaScript shows neither its appearance nor its errors.
@@ -39,7 +44,7 @@ This app opens each page in a real browser and waits for animations and lazy con
 
 ```
 app.py                     Creates the Flask app
-controller/controllers.py  Routes (login, sites, crawl, screenshots)
+controller/controllers.py  Routes (login, sites, error list, crawl, screenshots)
 crawler.py                 Crawls with Selenium and judges the results
 model/models.py            Login account (read from .env)
 model/sites.py             Stores sites and results (SQLite)

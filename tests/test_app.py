@@ -66,10 +66,16 @@ def client(app):
 
 def test_login_is_required(app):
     c = app.test_client()
-    for path in ("/main", "/status", "/shots/1.png"):
+    for path in ("/main", "/errors", "/status", "/shots/1.png"):
         assert c.get(path).status_code == 302
     assert "違います" in post(c, "/", email="demo@example.com", password="x").text
     assert c.get("/main").status_code == 302
+
+
+def test_errors_page_before_crawl(client):
+    assert "サイトが登録されていません" in client.get("/errors").text
+    post(client, "/sites", url="https://example.com")
+    assert "巡回すると" in client.get("/errors").text
 
 
 def test_post_without_token_is_rejected(client):
@@ -114,6 +120,23 @@ def test_crawl(app, client, base):
     assert client.get("/main").text.count('class="card"') == 5
     assert client.get("/main?state=ok").text.count('class="card"') == 1
     assert client.get("/main?state=error").text.count('class="card"') == 3
+    # エラー一覧には問題のあるサイトだけ、表示できないものから並ぶ
+    page = client.get("/errors").text
+    assert page.count('class="issue"') == 4
+    assert page.index("/missing") < page.index(base + "/bad")
+    assert ">Good<" not in page and base + "/good<" not in page
+    assert "boom" in page and base + "/none" in page
+    assert client.get("/errors?kind=links").text.count('class="issue"') == 1
+    assert client.get("/errors?kind=open").text.count('class="issue"') == 3
+    assert "boom" not in client.get("/errors?kind=links").text
+    # エラー一覧から巡回すると、エラー一覧に戻る
+    back = client.post("/crawl", data={"token": token(client), "site_id": 2, "back": "main.errors"})
+    assert back.headers["Location"].endswith("/errors")
+    for _ in range(60):
+        if not client.get("/status").json["running"]:
+            break
+        time.sleep(0.5)
+
     post(client, "/sites/1/delete")
     assert len(app.extensions["sites"].all()) == 4
     assert not (app.config["SHOTS_DIR"] / "1.png").exists()

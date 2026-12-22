@@ -14,6 +14,7 @@ from selenium.common.exceptions import WebDriverException
 WIDTH, HEIGHT = 1280, 800
 PAGE_TIMEOUT = 30
 LINK_TIMEOUT = 10
+RETRY_TIMEOUT = 30  # 同時に問い合わせて遅くなっただけのサーバーを、リンク切れと数えないため
 MAX_LINKS = 50
 USER_AGENT = "Mozilla/5.0 (compatible; Flask-Selenium-Scraping link check)"
 
@@ -45,13 +46,13 @@ def make_driver():
     return driver
 
 
-def check_link(url):
+def check_link(url, timeout=LINK_TIMEOUT):
     """リンク切れなら理由を、問題なし・判定できないときは None を返す。"""
     code = None
     for method in ("HEAD", "GET"):  # HEAD を受け付けないサイトは GET で確かめ直す
         request = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(request, timeout=LINK_TIMEOUT):
+            with urllib.request.urlopen(request, timeout=timeout):
                 return None
         except urllib.error.HTTPError as e:
             code = e.code
@@ -99,6 +100,9 @@ def crawl_site(driver, site, shot_path):
         links = page["links"][:MAX_LINKS]
         with ThreadPoolExecutor(8) as pool:
             reasons = list(pool.map(check_link, links))
+        # 接続できなかったものは、1件ずつ待ち時間を長くして確かめ直す
+        reasons = [check_link(u, RETRY_TIMEOUT) if r == "接続できません" else r
+                   for u, r in zip(links, reasons)]
         result["links_found"] = len(page["links"])
         result["links_checked"] = len(links)
         result["broken_links"] = [

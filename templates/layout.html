@@ -13,7 +13,14 @@
     {% block page %}
     <header class="header">
       <a class="brand" href="{{ url_for('main.index') }}">SiteShot</a>
-      {% if 'loginUser' in session %}<a href="{{ url_for('main.logout') }}">ログアウト</a>{% endif %}
+      {% if 'loginUser' in session %}
+      <nav class="nav" aria-label="メニュー">
+        {% for endpoint, label in [('main.sites', 'サイト一覧'), ('main.errors', 'エラー一覧')] %}
+        <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        <a href="{{ url_for('main.logout') }}">ログアウト</a>
+      </nav>
+      {% endif %}
     </header>
     <main class="main">
       {% for m in get_flashed_messages() %}<p class="notice" role="alert">{{ m }}</p>{% endfor %}

@@ -83,7 +83,17 @@ h1 {
         &:hover {
             text-decoration: underline;
         }
+
+        &[aria-current] {
+            color: $ink;
+            font-weight: 700;
+        }
     }
+}
+
+.nav {
+    display: flex;
+    gap: 1.5rem;
 }
 
 .main {
@@ -361,6 +371,86 @@ h1 {
     &.none { color: $sub; }
 }
 
+// ---- エラー一覧
+
+.issues {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.625rem;
+}
+
+.issue {
+    display: grid;
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 1.5rem;
+    border-radius: 1.375rem;
+    background: #fff;
+
+    h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    h3 {
+        margin-top: 1.25rem;
+        font-size: .9375rem;
+
+        .sub {
+            margin-left: .5rem;
+            font-weight: 500;
+        }
+    }
+
+    .log li {
+        padding: .5rem 0;
+        border-top: 1px solid $ground;
+    }
+
+    .log a {
+        color: $sub;
+    }
+
+    .checked {
+        margin-top: 1rem;
+        font-size: .8125rem;
+    }
+
+    .btn {
+        background: $ground;
+
+        &:hover {
+            background: #dfe5e9;
+        }
+    }
+}
+
+.issue-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .url {
+        color: $sub;
+        font-size: .875rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+.tag {
+    display: inline-block;
+    margin-right: .625rem;
+    padding: 0 .5rem;
+    border-radius: .375rem;
+    background: #fde3e0;
+    color: $error;
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 // ---- ダイアログ
 
 dialog {
@@ -540,6 +630,16 @@ dialog {
 
     .header {
         height: 4rem;
+    }
+
+    .nav {
+        gap: 1rem;
+    }
+
+    .issue {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.125rem;
     }
 
     dialog {

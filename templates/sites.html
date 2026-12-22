@@ -1,26 +1,8 @@
 {% extends 'layout.html' %}
 {% block title %}サイト一覧{% endblock %}
 
-{% macro crawl_button(site=None, class='') %}
-<form action="{{ url_for('main.crawl') }}" method="post">
-  <input type="hidden" name="token" value="{{ session.token }}">
-  {% if site %}<input type="hidden" name="site_id" value="{{ site.id }}">{% endif %}
-  <button type="submit" class="btn {{ class }}" {{ 'disabled' if status.running or not total }}>{{ '巡回' if site else 'すべて巡回' }}</button>
-</form>
-{% endmacro %}
-
-{% macro shot(site) %}
-{% if site.result and not site.result.error %}
-<img src="{{ url_for('main.shot', site_id=site.id) }}" alt="" width="1280" height="800" loading="lazy">
-{% else %}<span class="no-shot">{{ '開けませんでした' if site.result else 'まだ巡回していません' }}</span>{% endif %}
-{% endmacro %}
-
-{% macro state(site) %}
-{% set key = site.result.state if site.result else 'none' %}
-<span class="state {{ key }}">{{ labels[key] }}</span>
-{% endmacro %}
-
 {% block content %}
+{% import '_macros.html' as m with context %}
 <div class="heading">
   <div>
     <h1>サイト一覧</h1>
@@ -28,17 +10,11 @@
   </div>
   <div class="buttons">
     <button type="button" class="btn" data-open="add">サイトを追加</button>
-    {{ crawl_button(class='primary') }}
+    {{ m.crawl_button(class='primary') }}
   </div>
 </div>
 
-{% if status.error %}<p class="notice" role="alert">{{ status.error }}</p>{% endif %}
-{% if status.running %}
-<div class="progress" data-status-url="{{ url_for('main.status') }}">
-  <p role="status">巡回中です…</p>
-  <progress max="{{ status.total }}" value="{{ status.done }}" aria-label="巡回の進み具合"></progress>
-</div>
-{% endif %}
+{{ m.progress() }}
 
 {% if total %}
 <nav class="filter" aria-label="状態で絞り込む">
@@ -61,13 +37,13 @@
 {% for s in sites %}{% set r = s.result %}
   <li class="card">
     <div class="capture">
-      <button type="button" class="open" data-open="site-{{ s.id }}" aria-label="{{ s.name }} の詳細を開く">{{ shot(s) }}</button>
+      <button type="button" class="open" data-open="site-{{ s.id }}" aria-label="{{ s.name }} の詳細を開く">{{ m.shot(s) }}</button>
       <div class="quick">
-        {{ crawl_button(s, 'small') }}
+        {{ m.crawl_button(s, 'small') }}
         {% if r and not r.error %}<a class="btn small" href="{{ url_for('main.shot', site_id=s.id, download=1) }}">画像を保存</a>{% endif %}
       </div>
     </div>
-    <div class="card-title"><h2>{{ s.name }}</h2>{{ state(s) }}</div>
+    <div class="card-title"><h2>{{ s.name }}</h2>{{ m.state(s) }}</div>
     <p class="sub">
       {%- if not r %}未確認
       {%- elif r.error %}接続できません
@@ -84,12 +60,12 @@
 <dialog id="site-{{ s.id }}" class="detail" aria-labelledby="site-{{ s.id }}-name">
   <div class="dialog-head">
     <div>
-      <div class="detail-title"><h2 id="site-{{ s.id }}-name">{{ s.name }}</h2>{{ state(s) }}</div>
+      <div class="detail-title"><h2 id="site-{{ s.id }}-name">{{ s.name }}</h2>{{ m.state(s) }}</div>
       <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.url }}</a>
     </div>
     <button type="button" class="btn small" data-close>閉じる</button>
   </div>
-  <div class="capture">{{ shot(s) }}</div>
+  <div class="capture">{{ m.shot(s) }}</div>
   {% if r and r.error %}<p class="reason">{{ r.error }}</p>{% endif %}
   {% if r and not r.error %}
   <dl class="numbers">
@@ -105,7 +81,7 @@
   <div class="dialog-foot">
     <p class="sub">{{ r.checked_at ~ ' に確認　' if r }}待ち時間 {{ '%g'|format(s.wait) }}秒</p>
     <div class="buttons">
-      {{ crawl_button(s, 'small') }}
+      {{ m.crawl_button(s, 'small') }}
       {% if r and not r.error %}<a class="btn small" href="{{ url_for('main.shot', site_id=s.id, download=1) }}">画像を保存</a>{% endif %}
       <form action="{{ url_for('main.delete_site', site_id=s.id) }}" method="post" data-confirm="{{ s.name }} を一覧から削除しますか？">
         <input type="hidden" name="token" value="{{ session.token }}">

@@ -1,0 +1,30 @@
+{# sites.html と errors.html で使う部品。import するときは with context を付ける #}
+{% macro crawl_button(site=None, class='') %}
+<form action="{{ url_for('main.crawl') }}" method="post">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  {% if site %}<input type="hidden" name="site_id" value="{{ site.id }}">{% endif %}
+  <input type="hidden" name="back" value="{{ request.endpoint }}">
+  <button type="submit" class="btn {{ class }}" {{ 'disabled' if status.running or not total }}>{{ '巡回' if site else 'すべて巡回' }}</button>
+</form>
+{% endmacro %}
+
+{% macro shot(site) %}
+{% if site.result and not site.result.error %}
+<img src="{{ url_for('main.shot', site_id=site.id) }}" alt="" width="1280" height="800" loading="lazy">
+{% else %}<span class="no-shot">{{ '開けませんでした' if site.result else 'まだ巡回していません' }}</span>{% endif %}
+{% endmacro %}
+
+{% macro state(site) %}
+{% set key = site.result.state if site.result else 'none' %}
+<span class="state {{ key }}">{{ labels[key] }}</span>
+{% endmacro %}
+
+{% macro progress() %}
+{% if status.error %}<p class="notice" role="alert">{{ status.error }}</p>{% endif %}
+{% if status.running %}
+<div class="progress" data-status-url="{{ url_for('main.status') }}">
+  <p role="status">巡回中です…</p>
+  <progress max="{{ status.total }}" value="{{ status.done }}" aria-label="巡回の進み具合"></progress>
+</div>
+{% endif %}
+{% endmacro %}

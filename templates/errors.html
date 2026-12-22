@@ -1,0 +1,72 @@
+{% extends 'layout.html' %}
+{% block title %}エラー一覧{% endblock %}
+
+{% block content %}
+{% import '_macros.html' as m with context %}
+<div class="heading">
+  <div>
+    <h1>エラー一覧</h1>
+    <p class="sub">
+      {%- if not checked %}まだ巡回していません
+      {%- else %}最終巡回 {{ last_checked }}　巡回した {{ checked }}件のうち {{ problem_total }}件に問題があります{% endif -%}
+    </p>
+  </div>
+  <div class="buttons">{{ m.crawl_button(class='primary') }}</div>
+</div>
+
+{{ m.progress() }}
+
+{% if problem_total %}
+<nav class="filter" aria-label="問題の種類で絞り込む">
+  <a href="{{ url_for('main.errors') }}" {% if not selected %}aria-current="page"{% endif %}>すべて {{ problem_total }}</a>
+  {% for key, label in issue_labels.items() if counts[key] %}
+  <a href="{{ url_for('main.errors', kind=key) }}" {% if selected == key %}aria-current="page"{% endif %}>{{ label }} {{ counts[key] }}</a>
+  {% endfor %}
+</nav>
+
+<ul class="issues">
+{% for s, kinds in entries %}{% set r = s.result %}
+  <li class="issue">
+    <div class="capture">{{ m.shot(s) }}</div>
+    <div class="issue-body">
+      <div class="issue-head">
+        <div>
+          <div class="detail-title"><h2>{{ s.name }}</h2>{{ m.state(s) }}</div>
+          <a class="url" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.url }}</a>
+        </div>
+        {{ m.crawl_button(s, 'small') }}
+      </div>
+
+      {% if 'open' in kinds and selected in (none, 'open') %}
+      <h3>表示できない</h3>
+      <p class="reason">{{ r.error or 'HTTP %d'|format(r.status) }}</p>
+      {% endif %}
+
+      {% if 'console' in kinds and selected in (none, 'console') %}
+      <h3>エラーログ {{ r.console_errors|length }}件</h3>
+      <ul class="log">{% for e in r.console_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if 'links' in kinds and selected in (none, 'links') %}
+      <h3>リンク切れ {{ r.broken_links|length }}件<span class="sub">（確認した {{ r.links_checked }}件のうち）</span></h3>
+      <ul class="log">{% for l in r.broken_links %}
+        <li><span class="tag">{{ l.reason }}</span><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.url }}</a></li>
+      {% endfor %}</ul>
+      {% endif %}
+
+      <p class="sub checked">{{ r.checked_at }} に確認</p>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+
+{% else %}
+<div class="empty">
+  {% if not total %}<p>サイトが登録されていません。</p>
+  <a class="btn primary" href="{{ url_for('main.sites') }}">サイト一覧へ</a>
+  {% elif not checked %}<p>巡回すると、問題のあったサイトがここに並びます。</p>
+  {% else %}<p>問題のあるサイトはありません。</p>{% endif %}
+</div>
+{% endif %}
+<script src="{{ url_for('static', filename='js/sites.js') }}"></script>
+{% endblock %}

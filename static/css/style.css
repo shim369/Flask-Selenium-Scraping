@@ -76,6 +76,15 @@ h1 {
 .header a:not(.brand):hover {
   text-decoration: underline;
 }
+.header a:not(.brand)[aria-current] {
+  color: #101820;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
 
 .main {
   padding-top: 0.75rem;
@@ -331,6 +340,75 @@ h1 {
   color: #4c5965;
 }
 
+.issues {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.625rem;
+}
+
+.issue {
+  display: grid;
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 1.5rem;
+  border-radius: 1.375rem;
+  background: #fff;
+}
+.issue h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.issue h3 {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+.issue h3 .sub {
+  margin-left: 0.5rem;
+  font-weight: 500;
+}
+.issue .log li {
+  padding: 0.5rem 0;
+  border-top: 1px solid #eef1f3;
+}
+.issue .log a {
+  color: #4c5965;
+}
+.issue .checked {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+}
+.issue .btn {
+  background: #eef1f3;
+}
+.issue .btn:hover {
+  background: #dfe5e9;
+}
+
+.issue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.issue-head .url {
+  color: #4c5965;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  display: inline-block;
+  margin-right: 0.625rem;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  background: #fde3e0;
+  color: #c4271b;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 dialog {
   width: min(30rem, 100vw - 2rem);
   max-height: calc(100dvh - 2rem);
@@ -495,6 +573,14 @@ dialog form > .buttons {
   }
   .header {
     height: 4rem;
+  }
+  .nav {
+    gap: 1rem;
+  }
+  .issue {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.125rem;
   }
   dialog {
     padding: 1.375rem;
