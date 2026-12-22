@@ -2,10 +2,14 @@ import os
 import secrets
 from pathlib import Path
 
+from dotenv import load_dotenv
 from flask import Flask
 
 from controller.controllers import main
 from model.sites import SiteStore
+
+# .env の値を環境変数に読み込む。すでに設定されている環境変数は上書きしない
+load_dotenv(Path(__file__).parent / ".env")
 
 
 def create_app(data_dir=None):

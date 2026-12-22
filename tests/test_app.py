@@ -42,7 +42,10 @@ def base():
 
 
 @pytest.fixture
-def app(tmp_path):
+def app(tmp_path, monkeypatch):
+    # .env のアカウントに左右されないよう、テスト用の値を決めておく
+    monkeypatch.setenv("LOGIN_EMAIL", "demo@example.com")
+    monkeypatch.setenv("LOGIN_PASSWORD", "demo1234")
     return create_app(tmp_path)
 
 

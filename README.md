@@ -4,7 +4,9 @@
 
 ![Site list](docs/screenshot.png)
 
-The sites in the picture are samples.
+![Login](docs/login.png)
+
+The sites in the pictures are samples.
 
 A Flask web app that opens your own websites one by one with Selenium and lists a screenshot and the health of each.
 I built it to take README screenshots and check that my published apps still work, in one go.
@@ -15,6 +17,7 @@ I built it to take README screenshots and check that my published apps still wor
 | Crawling | Selenium (headless Chrome) |
 | Data | SQLite |
 | Tests | pytest (crawls a local test site with real Chrome) |
+| Tooling | uv (Python 3.15) / python-dotenv (`.env`) |
 
 ## What it records
 
@@ -36,30 +39,36 @@ This app opens each page in a real browser and waits for animations and lazy con
 app.py                     Creates the Flask app
 controller/controllers.py  Routes (login, sites, crawl, screenshots)
 crawler.py                 Crawls with Selenium and judges the results
-model/models.py            Demo login account
+model/models.py            Login account (read from .env)
 model/sites.py             Stores sites and results (SQLite)
 templates/ static/         UI
 tests/                     Tests
+pyproject.toml uv.lock     Dependencies (uv)
+.env.example               Settings template
 ```
 
 ## Getting started
 
-Google Chrome is required.
+Google Chrome and [uv](https://docs.astral.sh/uv/) are required. uv installs Python and the packages.
 
 ```bash
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-python app.py              # http://127.0.0.1:5000
+cp .env.example .env       # Windows: copy .env.example .env
+uv sync
+uv run app.py              # http://127.0.0.1:5000
 ```
 
-The demo login account is defined in `model/models.py`. Set `FLASK_SECRET_KEY` to keep sessions across restarts.
+Settings are read from `.env`.
+
+| Name | Use |
+|---|---|
+| `FLASK_SECRET_KEY` | Signs sessions. Set it to keep sessions across restarts |
+| `FLASK_DEBUG` | `1` turns on debug mode |
+| `LOGIN_EMAIL` / `LOGIN_PASSWORD` | Login account (default: `demo@example.com` / `demo1234`) |
+
 For apps that are not published, start them and register a URL such as `http://localhost:3000`.
 
 ```bash
-pip install pytest
-pytest
+uv run pytest
 ```
 
 After editing the SCSS, rebuild the CSS with `npx sass --no-source-map static/scss/style.scss static/css/style.css`.

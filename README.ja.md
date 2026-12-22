@@ -4,6 +4,8 @@
 
 ![サイト一覧の画面](docs/screenshot.png)
 
+![ログイン画面](docs/login.png)
+
 画像に写っているのは、見本用のサイトです。
 
 自分が公開しているサイトを Selenium で順番に開き、キャプチャと状態を一覧にする Flask の Web アプリです。
@@ -15,6 +17,7 @@ README に載せる画像の撮影と、公開中のアプリが動いている�
 | 巡回 | Selenium(ヘッドレス Chrome) |
 | データ | SQLite |
 | テスト | pytest(手元に立てたサイトを本物の Chrome で巡回) |
+| 開発環境 | uv(Python 3.15)/ python-dotenv(`.env`) |
 
 ## 記録するもの
 
@@ -36,30 +39,36 @@ JavaScript で描画されるページは、HTML を取得するだけでは見�
 app.py                     Flask アプリの作成
 controller/controllers.py  ルート(ログイン・登録・巡回・画像)
 crawler.py                 Selenium での巡回と、結果の判定
-model/models.py            デモ用のログインアカウント
+model/models.py            ログインアカウント(.env から読む)
 model/sites.py             サイトと結果の保存(SQLite)
 templates/ static/         画面
 tests/                     テスト
+pyproject.toml uv.lock     依存パッケージ(uv)
+.env.example               設定のひな形
 ```
 
 ## 起動方法
 
-Google Chrome が必要です。
+Google Chrome と [uv](https://docs.astral.sh/uv/) が必要です。Python とパッケージは uv が入れます。
 
 ```bash
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-python app.py              # http://127.0.0.1:5000
+cp .env.example .env       # Windows: copy .env.example .env
+uv sync
+uv run app.py              # http://127.0.0.1:5000
 ```
 
-デモ用のログインアカウントは `model/models.py` にあります。再起動してもセッションを保ちたい時は、`FLASK_SECRET_KEY` を設定してください。
+設定は `.env` から読み込みます。
+
+| 名前 | 用途 |
+|---|---|
+| `FLASK_SECRET_KEY` | セッションの署名。設定すると、再起動してもログインが続きます |
+| `FLASK_DEBUG` | `1` でデバッグモード |
+| `LOGIN_EMAIL` / `LOGIN_PASSWORD` | ログインアカウント(初期値: `demo@example.com` / `demo1234`) |
+
 公開していないアプリも、起動してから `http://localhost:3000` のような URL を登録すれば撮影できます。
 
 ```bash
-pip install pytest
-pytest
+uv run pytest
 ```
 
 SCSS を直したときは、`npx sass --no-source-map static/scss/style.scss static/css/style.css` で CSS を作り直します。

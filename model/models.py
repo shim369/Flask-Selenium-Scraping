@@ -1,3 +1,6 @@
+import os
+
+
 class User:
     def __init__(self, email, password):
         self.email = email
@@ -5,4 +8,6 @@ class User:
 
     @staticmethod
     def get_login_info():
-        return User("demo@example.com", "demo1234")
+        """ログインアカウントは .env の LOGIN_EMAIL・LOGIN_PASSWORD から読む。"""
+        return User(os.environ.get("LOGIN_EMAIL", "demo@example.com"),
+                    os.environ.get("LOGIN_PASSWORD", "demo1234"))
