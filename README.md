@@ -6,8 +6,6 @@ Flask × Selenium Scraping
 
 ![Site list](docs/screenshot.png)
 
-![Error list](docs/errors.png)
-
 ![Login](docs/login.png)
 
 The sites in the pictures are my own published apps.

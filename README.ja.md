@@ -6,8 +6,6 @@ Flask × Selenium Scraping
 
 ![サイト一覧の画面](docs/screenshot.png)
 
-![エラー一覧の画面](docs/errors.png)
-
 ![ログイン画面](docs/login.png)
 
 画像に写っているのは、自分で公開しているサイトです。
