@@ -1,21 +1,26 @@
 {% extends 'layout.html' %}
-
-{% block title %}
-Login
-{% endblock  %}
-
-{% block content %}
-<form action="" method="post">
-    <div class="mb-3">
-        <label for="email" class="form-label">E-Mail</label>
-        <input type="text" name="email" id="email" class="form-control">
-    </div>
-    <div class="mb-3">
-        <label for="password" class="form-label">Password</label>
-        <input type="password" name="password" id="password" class="form-control">
-    </div>
-    <input type="hidden" name="token" value="{{token}}">
-    <button type="submit" id="submitBtn" class="btn btn-primary">Login</button>
-</form>
-{% endblock  %}
-
+{% block title %}ログイン{% endblock %}
+{% block page %}
+<div class="login">
+  <main class="login-panel">
+    <p class="brand">サイト巡回</p>
+    <form method="post">
+      <h1>ログイン</h1>
+      <p class="sub">公開中のサイトのキャプチャと状態を確認できます。</p>
+      {% for m in get_flashed_messages() %}<p class="notice" role="alert">{{ m }}</p>{% endfor %}
+      <label class="field">メールアドレス
+        <input type="email" name="email" id="email" autocomplete="username" required></label>
+      <label class="field">パスワード
+        <input type="password" name="password" id="password" autocomplete="current-password" required></label>
+      <input type="hidden" name="token" value="{{ session.token }}">
+      <button type="submit" id="submitBtn" class="btn primary">ログイン</button>
+    </form>
+  </main>
+  {# ログイン前に見える画面なので、実際のキャプチャではなく固定の見本を並べる #}
+  <div class="login-samples" aria-hidden="true">
+    {% for column in [['todo', 'map', 'blog', 'type'], ['movie', 'memo', 'todo', 'map'], ['type', 'blog', 'movie', 'memo']] %}
+    <div>{% for name in column %}<img src="{{ url_for('static', filename='img/sample-' ~ name ~ '.webp') }}" alt="" width="640" height="400">{% endfor %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

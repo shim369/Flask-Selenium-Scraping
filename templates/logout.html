@@ -1,13 +1,12 @@
 {% extends 'layout.html' %}
-
-{% block title %}
-Logout
-{% endblock  %}
-
+{% block title %}ログアウト{% endblock %}
 {% block content %}
-<form action="" method="post" class="mb-3">
-    <p>logout?</p>
-    <button type="submit" class="btn btn-danger">Logout</button>
+<form method="post" class="logout">
+  <h1>ログアウトしますか？</h1>
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <div class="buttons">
+    <button type="submit" class="btn primary">ログアウト</button>
+    <a class="btn" href="{{ url_for('main.index') }}">戻る</a>
+  </div>
 </form>
-{% endblock  %}
-
+{% endblock %}

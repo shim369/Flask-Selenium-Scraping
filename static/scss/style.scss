@@ -1,49 +1,565 @@
+$ink: #101820;
+$sub: #4c5965;
+$ground: #eef1f3;
+$ok: #087f5b;
+$warn: #a65f00;
+$error: #c4271b;
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+body {
+    background: $ground;
+    color: $ink;
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
 ul {
     list-style: none;
-    padding: 0 !important;
-    margin: 0 !important;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #2f7df6;
+    outline-offset: 2px;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.875rem);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.sub {
+    color: $sub;
+    font-size: .9375rem;
+}
+
+.brand {
+    font-size: 1.1875rem;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.header,
+.main {
+    max-width: 1536px;
+    margin: 0 auto;
+    padding: 0 3rem;
 }
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: .5rem 1rem;
+    height: 5rem;
 
-    li {
-        display: inline-block;
-        margin: 0 .3rem;
-        font-size: .8rem !important;
+    a:not(.brand) {
+        color: $sub;
+        font-size: .9375rem;
+        text-decoration: none;
 
-        a {
-            font-size: .8rem !important;
+        &:hover {
+            text-decoration: underline;
         }
     }
 }
 
-main {
-    padding: 2rem;
-    min-height: 100vh;
+.main {
+    padding-top: .75rem;
+    padding-bottom: 4rem;
 }
 
-.container {
-    position: relative;
-    padding: 1rem;
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: 1.5rem;
+    background: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+        background: #dfe5e9;
+    }
+
+    &.primary {
+        background: $ink;
+        color: #fff;
+
+        &:hover {
+            background: #33414e;
+        }
+    }
+
+    &.small {
+        min-height: 2.375rem;
+        padding: 0 1.05rem;
+        font-size: .875rem;
+    }
+
+    &.danger {
+        color: $error;
+    }
+
+    &:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
 }
 
-.top {
-    position: fixed;
-    bottom: .5rem;
-    right: 1rem;
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .625rem;
 }
 
-.footer {
-    padding: 1rem;
+.field {
+    display: block;
+    margin-top: 1.375rem;
+    font-size: .9375rem;
+    font-weight: 700;
+
+    input {
+        display: block;
+        width: 100%;
+        height: 3.5rem;
+        margin-top: .5rem;
+        padding: 0 1.25rem;
+        border: 1px solid #83909b;
+        border-radius: .875rem;
+        background: $ground;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+}
+
+.notice {
+    margin: 1rem 0;
+    padding: .875rem 1.25rem;
+    border-radius: .875rem;
+    background: #ffe9bf;
+}
+
+// ---- 一覧
+
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+}
+
+.progress {
+    margin-top: 1.375rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border-radius: .875rem;
+    background: #fff;
+
+    progress {
+        display: block;
+        width: 100%;
+        height: .5rem;
+        margin-top: .5rem;
+        accent-color: $ink;
+    }
+}
+
+.filter {
+    display: inline-flex;
+    max-width: 100%;
+    margin-top: 1.375rem;
+    padding: .3125rem;
+    border-radius: 1.75rem;
+    background: #fff;
+    overflow-x: auto;
+
+    a {
+        padding: .5rem 1.25rem;
+        border-radius: 1.375rem;
+        color: $sub;
+        font-size: .9375rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            color: $ink;
+        }
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+
+        &[aria-current] {
+            background: $ink;
+            color: #fff;
+        }
+    }
+}
+
+.empty {
+    padding: 6rem 1rem;
     text-align: center;
+
+    .btn {
+        margin-top: 1.25rem;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17.5rem, 100%), 1fr));
+    gap: 1.75rem 1.5rem;
+    margin-top: 1.625rem;
+}
+
+.card {
+    min-width: 0;
+
+    h2 {
+        min-width: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .75rem;
+    margin-top: .8rem;
+}
+
+.capture {
+    position: relative;
+    aspect-ratio: 1280 / 800;
+    border-radius: .875rem;
+    background: #dce2e6;
+    overflow: hidden;
+
+    &::after { // 背景に近い色のキャプチャでも、縁がわかるようにする
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba($ink, .1);
+        pointer-events: none;
+    }
+
+    img {
+        width: 100%;
+    }
+
+    .open {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: inherit;
+        background: none;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+    }
+}
+
+.no-shot {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: $sub;
+}
+
+.quick {
+    display: none;
+}
+
+@media (hover: hover) {
+    .card .capture {
+        transition: transform .2s, box-shadow .2s;
+
+        &:hover,
+        &:focus-within {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba($ink, .22);
+
+            .quick {
+                opacity: 1;
+            }
+        }
+    }
+
+    // 隠している間も Tab で移動できるように、display ではなく opacity で切り替える
+    .quick {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        gap: .5rem;
+        padding: 2.5rem .875rem .875rem;
+        background: linear-gradient(transparent, rgba($ink, .72));
+        opacity: 0;
+        transition: opacity .2s;
+        pointer-events: none;
+
+        .btn {
+            pointer-events: auto;
+        }
+    }
+}
+
+.state {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .875rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &::before {
+        content: "";
+        width: .625rem;
+        height: .625rem;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    &.ok { color: $ok; }
+    &.warn { color: $warn; }
+    &.error { color: $error; }
+    &.none { color: $sub; }
+}
+
+// ---- ダイアログ
+
+dialog {
+    width: min(30rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 2rem;
+    border: 0;
+    border-radius: 1.375rem;
+    color: inherit;
+    overflow-y: auto;
+
+    &::backdrop {
+        background: rgba($ink, .55);
+    }
+
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .btn:not(.primary) {
+        background: $ground;
+
+        &:hover {
+            background: #dfe5e9;
+        }
+    }
+
+    form > .buttons {
+        margin-top: 2rem;
+    }
+}
+
+.detail {
+    width: min(60rem, calc(100vw - 2rem));
+
+    h3 {
+        margin-top: 1.25rem;
+        font-size: .9375rem;
+    }
+}
+
+.dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+
+    a {
+        color: $sub;
+        overflow-wrap: anywhere;
+    }
+}
+
+.detail-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1.125rem;
+}
+
+.numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 2.75rem;
+    margin-top: 1.25rem;
+
+    dt {
+        color: $sub;
+        font-size: .875rem;
+    }
+
+    dd {
+        font-size: 1.625rem;
+        font-weight: 900;
+        line-height: 1.3;
+    }
+}
+
+.log {
+    font-size: .9375rem;
+    overflow-wrap: anywhere;
+}
+
+.reason {
+    margin-top: 1rem;
+    color: $error;
+    overflow-wrap: anywhere;
+}
+
+.dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+// ---- ログイン・ログアウト
+
+.logout {
+    padding: 4rem 0;
+
+    .buttons {
+        margin-top: 2rem;
+    }
+}
+
+.login {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(24rem, 37.5rem) 1fr;
+    gap: 3rem;
+    height: 100dvh;
+    min-height: 40rem;
+    padding: 1.5rem 0 1.5rem 1.5rem;
+    overflow: hidden;
+}
+
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem clamp(1.5rem, 6vw, 5.625rem);
+    border-radius: 1.375rem;
+    background: #fff;
+
+    form {
+        margin: auto 0;
+    }
+
+    .sub {
+        margin-top: .625rem;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 3.5rem;
+        margin-top: 2rem;
+        border-radius: 1.75rem;
+    }
+}
+
+.login-samples {
+    display: flex;
+    gap: 1.25rem;
+    height: 100dvh;
+    min-height: 40rem;
+    margin-top: -1.5rem;
+    overflow: hidden;
+
+    div {
+        flex: 0 0 20.625rem;
+        display: grid;
+        align-content: start;
+        gap: 1.25rem;
+
+        &:nth-child(1) { margin-top: -3.75rem; }
+        &:nth-child(2) { margin-top: 1.5rem; }
+        &:nth-child(3) { margin-top: -6.875rem; }
+    }
+
+    img {
+        border-radius: .875rem;
+    }
+}
+
+@media (max-width: 860px) {
+    .header,
+    .main {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .header {
+        height: 4rem;
+    }
+
+    dialog {
+        padding: 1.375rem;
+    }
+
+    .login {
+        grid-template: 1fr / 1fr;
+        height: auto;
+        min-height: 100dvh;
+        padding: 1rem;
+    }
+
+    .login-samples {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
