@@ -3,7 +3,7 @@
 {% block page %}
 <div class="login">
   <main class="login-panel">
-    <p class="brand">サイト巡回</p>
+    <p class="brand">SiteShot</p>
     <form method="post">
       <h1>ログイン</h1>
       <p class="sub">公開中のサイトのキャプチャと状態を確認できます。</p>
@@ -16,10 +16,10 @@
       <button type="submit" id="submitBtn" class="btn primary">ログイン</button>
     </form>
   </main>
-  {# ログイン前に見える画面なので、実際のキャプチャではなく固定の見本を並べる #}
+  {# ログイン前に見える画面なので、巡回結果ではなく、作者のサイトを撮った固定の画像を並べる #}
   <div class="login-samples" aria-hidden="true">
-    {% for column in [['todo', 'map', 'blog', 'type'], ['movie', 'memo', 'todo', 'map'], ['type', 'blog', 'movie', 'memo']] %}
-    <div>{% for name in column %}<img src="{{ url_for('static', filename='img/sample-' ~ name ~ '.webp') }}" alt="" width="640" height="400">{% endfor %}</div>
+    {% for column in [['portfolio', 'next-base', 'movie-info', 'svelte-base'], ['nuxt-django', 'astro-blog', 'gatsby-base', 'ai-chat'], ['astro-base', 'next-tech', 'django-blog', 'nuxt-base']] %}
+    <div>{% for name in column %}<img src="{{ url_for('static', filename='img/site-' ~ name ~ '.webp') }}" alt="" width="640" height="400">{% endfor %}</div>
     {% endfor %}
   </div>
 </div>

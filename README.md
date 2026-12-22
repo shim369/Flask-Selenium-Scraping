@@ -1,4 +1,6 @@
-# Flask × Selenium Scraping
+# SiteShot
+
+Flask × Selenium Scraping
 
 **English** | [日本語](README.ja.md)
 
@@ -6,7 +8,7 @@
 
 ![Login](docs/login.png)
 
-The sites in the pictures are samples.
+The sites in the pictures are my own published apps.
 
 A Flask web app that opens your own websites one by one with Selenium and lists a screenshot and the health of each.
 I built it to take README screenshots and check that my published apps still work, in one go.

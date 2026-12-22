@@ -1,4 +1,6 @@
-# Flask × Selenium Scraping
+# SiteShot
+
+Flask × Selenium Scraping
 
 [English](README.md) | **日本語**
 
@@ -6,7 +8,7 @@
 
 ![ログイン画面](docs/login.png)
 
-画像に写っているのは、見本用のサイトです。
+画像に写っているのは、自分で公開しているサイトです。
 
 自分が公開しているサイトを Selenium で順番に開き、キャプチャと状態を一覧にする Flask の Web アプリです。
 README に載せる画像の撮影と、公開中のアプリが動いているかの確認を、まとめて済ませるために作りました。

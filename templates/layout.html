@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{% block title %}{% endblock %} | サイト巡回</title>
+    <title>{% block title %}{% endblock %} | SiteShot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" />
@@ -12,7 +12,7 @@
   <body>
     {% block page %}
     <header class="header">
-      <a class="brand" href="{{ url_for('main.index') }}">サイト巡回</a>
+      <a class="brand" href="{{ url_for('main.index') }}">SiteShot</a>
       {% if 'loginUser' in session %}<a href="{{ url_for('main.logout') }}">ログアウト</a>{% endif %}
     </header>
     <main class="main">
